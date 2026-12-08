@@ -33,7 +33,7 @@ def hat(): L=int(0.04*sr); return rng.standard_normal(L)*env(L,0.0005,80)
 nb=int(dur/beat)
 for k in range(nb):
     s=k*beat
-    if s<9.6: 
+    if s<11.6: 
         if k%2==0: place(drums,kick(),s,0.18)
         place(drums,hat(),s+0.3,0.02)
     elif s<38.2:
@@ -43,15 +43,15 @@ L=int(0.8*sr); tt=np.arange(L)/sr
 place(fx,np.sin(2*np.pi*np.cumsum(40+90*np.exp(-tt*12))/sr)*np.exp(-tt*4),0.0,0.35)          # opening hit (stamp)
 place(fx,np.sin(2*np.pi*np.cumsum(40+90*np.exp(-tt*12))/sr)*np.exp(-tt*4),0.85,0.25)          # stamp lands
 L=int(1.6*sr); tt=np.arange(L)/sr; r=rng.standard_normal(L)*(tt/1.6)**2
-place(fx,r,8.2,0.10)                                                                         # riser into the math
+place(fx,r,10.2,0.10)                                                                         # riser into the math
 L=int(1.2*sr); tt=np.arange(L)/sr
-place(fx,np.sin(2*np.pi*np.cumsum(35+70*np.exp(-tt*8))/sr)*np.exp(-tt*3),9.8,0.55)           # drop
+place(fx,np.sin(2*np.pi*np.cumsum(35+70*np.exp(-tt*8))/sr)*np.exp(-tt*3),11.8,0.55)           # drop
 def impact(m):
     L=int(0.5*sr); tt=np.arange(L)/sr; return (np.sin(2*np.pi*note(m)*tt)+0.5*rng.standard_normal(L)*np.exp(-tt*40))*env(L,0.002,7)
-for i,(m,s) in enumerate([(66,5.0),(69,7.4),(71,8.7),(71,11.9),(74,13.2),(78,15.1),(81,16.9)]): place(fx,impact(m),s,0.13)        # each cost peels off
-for s in (24.2,27.1,30.3): place(fx,pluck(90,0.5),s,0.08)
-place(fx,pluck(93,0.8),18.3,0.10)                                   # steps
-for m,dt in ((90,0),(95,0.08)): place(fx,pluck(m,1.0),35.3+dt,0.10)                          # tagline chime
+for i,(m,s) in enumerate([(66,5.0),(69,7.6),(71,10.3),(71,13.3),(74,15.2),(78,17.0),(81,18.4)]): place(fx,impact(m),s,0.13)        # each cost peels off
+for s in (27.1,30.2,32.0): place(fx,pluck(90,0.5),s,0.08)
+place(fx,pluck(93,0.8),20.0,0.10)                                   # steps
+for m,dt in ((90,0),(95,0.08)): place(fx,pluck(m,1.0),35.4+dt,0.10)                          # tagline chime
 mix=music+drums+fx
 fade=np.ones(n); fo=int(1.5*sr); fade[-fo:]=np.linspace(1,0.25,fo); mix*=fade
 mix/=np.abs(mix).max()/0.72
